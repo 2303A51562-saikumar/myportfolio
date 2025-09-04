@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Factory Pattern Demo 🍔🍟🥤</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h1 {
+      margin-bottom: 5px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      background: #f5f5f5;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e0e0e0;
+    }
+    .order-output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 3px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Factory Pattern Demo 🍔🍟🥤</h1>
+  <p><b>Factory Pattern:</b> Create complete dishes without exposing the creation logic.</p>
+
+  <h3>🍔 Choose a Burger:</h3>
+  <button onclick="createItem('vegBurger')">Veg Burger 🥦</button>
+  <button onclick="createItem('chickenBurger')">Chicken Burger 🍗</button>
+  <button onclick="createItem('cheeseBurger')">Cheese Burger 🧀</button>
+
+  <h3>🍟 Add Extra Dishes:</h3>
+  <button onclick="createItem('fries')">French Fries 🍟</button>
+  <button onclick="createItem('drink')">Cold Drink 🥤</button>
+  <button onclick="createItem('salad')">Salad 🥗</button>
+
+  <div class="order-output">
+    <h3>Your Order:</h3>
+    <ul id="orderList"></ul>
+  </div>
+
+  <script>
+    const orderList = document.getElementById('orderList');
+
+    // Factory function
+    function foodFactory(type) {
+      switch(type) {
+        case 'vegBurger':
+          return ["🥯 Bun", "🥦 Veg Patty", "🥬 Lettuce", "🍅 Tomato"];
+        case 'chickenBurger':
+          return ["🥯 Bun", "🍗 Chicken Patty", "🧅 Onion", "🥬 Lettuce"];
+        case 'cheeseBurger':
+          return ["🥯 Bun", "🥩 Patty", "🧀 Cheese", "🥬 Lettuce"];
+        case 'fries':
+          return ["🍟 French Fries"];
+        case 'drink':
+          return ["🥤 Cold Drink"];
+        case 'salad':
+          return ["🥗 Fresh Salad"];
+        default:
+          return ["❓ Unknown Item"];
+      }
+    }
+
+    function createItem(type) {
+      const items = foodFactory(type);
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        orderList.appendChild(li);
+      });
+      alert(items.join(", ") + " added to your order ✅");
+    }
+  </script>
+
+</body>
+</html>
